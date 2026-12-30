@@ -54,6 +54,6 @@ Here `S_i` is the complex load at bus *i*, `V_i` is its voltage, `Z_k` is the im
 ## References
 
 1. M. E. Baran and F. F. Wu, "Network reconfiguration in distribution systems for loss reduction and load balancing," *IEEE Transactions on Power Delivery*, vol. 4, no. 2, pp. 1401-1407, 1989. [doi:10.1109/61.25627](https://doi.org/10.1109/61.25627)
-2. "Memory-based metaheuristic optimization for loss minimization and voltage stability in radial distribution networks using crow search algorithm," 2026. [doi:10.1007/s43937-026-00228-2](https://doi.org/10.1007/s43937-026-00228-2)
+2. T. Shegaw and Y. Shferaw, "Memory-based metaheuristic optimization for loss minimization and voltage stability in radial distribution networks using crow search algorithm," *Discover Energy*, vol. 6, no. 1, art. 112, 2026. [doi:10.1007/s43937-026-00228-2](https://doi.org/10.1007/s43937-026-00228-2)
 
 Feeder data are from [1], taken from the MATPOWER file [`case33bw.m`](https://github.com/MATPOWER/matpower/blob/master/data/case33bw.m).
