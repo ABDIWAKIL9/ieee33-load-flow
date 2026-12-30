@@ -1,6 +1,6 @@
 # IEEE 33-Bus Load Flow
 
-A backward/forward sweep load flow for radial distribution feeders, written in Python and checked against published results.
+A backward/forward sweep load flow for radial distribution feeders, written in Python and MATLAB and checked against published results.
 
 ## Problem
 
@@ -20,11 +20,23 @@ At this load, 21 of the 33 buses are below 0.95 pu.
 
 ## Run it
 
+**Python**
+
 ```
 pip install -r requirements.txt
 python load_flow.py
 python -m unittest
 ```
+
+**MATLAB** (tested in R2023b)
+
+```matlab
+cd matlab
+run_ieee33
+runtests("test_load_flow")
+```
+
+Both versions read `feeder33.csv` and give the same bus voltages to within 1e-12 pu.
 
 ## Method
 
