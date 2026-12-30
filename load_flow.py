@@ -63,14 +63,25 @@ def plot(v, path):
 
     vm = np.abs(v)
     fig, ax = plt.subplots(figsize=(7, 3.8), layout="constrained")
-    # Break the line where a lateral starts: buses 18-19, 22-23 and 25-26 are not connected
-    for i, (a, b) in enumerate([(1, 18), (19, 22), (23, 25), (26, 33)]):
-        label = "Main feeder" if i == 0 else f"Lateral {i}"
-        ax.plot(range(a, b + 1), vm[a - 1 : b], marker="osD^"[i], ms=4, label=label)
+    # Each lateral starts at the main-feeder bus that supplies it (2, 3 and 6)
+    paths = {
+        "Main feeder": [*range(1, 19)],
+        "Lateral from bus 2": [2, *range(19, 23)],
+        "Lateral from bus 3": [3, *range(23, 26)],
+        "Lateral from bus 6": [6, *range(26, 34)],
+    }
+    for (label, buses), marker in zip(paths.items(), "osD^"):
+        # Main-feeder bus b is b - 1 line sections from the source
+        x = [buses[0] - 1 + i for i in range(len(buses))]
+        y = vm[np.array(buses) - 1]
+        ax.plot(x, y, marker=marker, ms=4, label=label)
+        ax.annotate(f"Bus {buses[-1]}", (x[-1], y[-1]), (0, -13),
+                    textcoords="offset points", ha="center", fontsize=8)
     ax.axhline(0.95, color="0.4", ls="--", lw=1, label="0.95 pu reference")
-    ax.set(xlabel="Bus number", ylabel="Voltage magnitude (pu)", xlim=(0, 34))
+    ax.set(xlabel="Line sections from the source (bus 1)", ylabel="Voltage magnitude (pu)",
+           xlim=(-0.5, 18), ylim=(0.905, 1.004), xticks=range(0, 18, 2))
     ax.grid(alpha=0.3)
-    fig.legend(loc="outside upper center", fontsize=8, ncols=5)
+    fig.legend(loc="outside upper center", fontsize=8, ncols=3)
     fig.savefig(path, dpi=200)
 
 
